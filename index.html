@@ -3,58 +3,113 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Enlace de Google</title>
+    <title>Mi CV</title>
     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: Arial, sans-serif;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f0f2f5;
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
             min-height: 100vh;
-            margin: 0;
-            background-color: #f5f5f5;
-        }
-        .contenedor {
-            width: 90%;
-            max-width: 800px;
-            background: white;
             padding: 20px;
-            border-radius: 12px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-            text-align: center;
         }
-        /* Estilo para la imagen: más pequeña, responsiva y centrada */
-        .imagen-google {
-            display: block;
+
+        .cv-contenedor {
             width: 100%;
-            max-width: 250px;   /* Tamaño máximo reducido */
-            height: auto;
-            margin: 0 auto;      /* Centrada horizontalmente */
-            border-radius: 8px;
+            max-width: 900px;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
         }
-        a {
+
+        .cv-header {
+            padding: 20px;
+            text-align: center;
+            background-color: #1a73e8;
+            color: white;
+        }
+
+        .cv-header h1 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+        }
+
+        .boton-descarga {
             display: inline-block;
-            margin-top: 15px;
+            background-color: #ffffff;
             color: #1a73e8;
+            padding: 10px 24px;
+            border-radius: 8px;
             text-decoration: none;
             font-weight: bold;
+            font-size: 1rem;
+            transition: background-color 0.2s, transform 0.1s;
         }
-        a:hover {
-            text-decoration: underline;
+
+        .boton-descarga:hover {
+            background-color: #e8f0fe;
+        }
+
+        .boton-descarga:active {
+            transform: scale(0.97);
+        }
+
+        .cv-visor {
+            width: 100%;
+            height: 80vh;
+            min-height: 500px;
+            border: none;
+            display: block;
+        }
+
+        /* Ajustes para móviles */
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+
+            .cv-header h1 {
+                font-size: 1.2rem;
+            }
+
+            .cv-visor {
+                height: 70vh;
+                min-height: 400px;
+            }
+
+            .boton-descarga {
+                padding: 8px 18px;
+                font-size: 0.95rem;
+            }
         }
     </style>
 </head>
 <body>
-    <div class="contenedor">
-        <h2>futuro CV del ING luis</h2>
-        <!-- Imagen en lugar del iframe -->
-        <img 
-            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS1dqLc5bvKW_TCU7dfrgyTRNCf4Wsk4H5k__G1BCYu1te55G8jTP91zKT5&s=10" 
-            alt="Imagen de Google"
-            class="imagen-google"
-            loading="lazy"
+
+    <div class="cv-contenedor">
+        <div class="cv-header">
+            <a href="cv.pdf" download="CV.pdf" class="boton-descarga">
+                ⬇ Descargar CV
+            </a>
+        </div>
+
+        <!-- Visor del PDF -->
+        <embed 
+            src="cv.pdf" 
+            type="application/pdf" 
+            class="cv-visor"
         >
     </div>
+
 </body>
 </html>
